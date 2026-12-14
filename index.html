@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raqamli iqtisodiyot va institutlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef2ff;--soft:#b4c0e6;--line:rgba(255,255,255,.14);--card:rgba(13,26,66,.78);--a:#4fc1c6;--b:#f7e463;--c:#e8452c;--d:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 'Red Hat Text',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3{font-family:'Red Hat Display',system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(36px,6.4vw,92px);font-weight:800}
+h2{font-size:clamp(30px,4.4vw,62px);font-weight:800}
+h3{font-size:clamp(19px,1.7vw,24px);font-weight:700}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(4vw,16px);z-index:5}
+.top .t{font-weight:600;color:var(--soft);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.ib{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(11,20,51,.6);display:grid;place-items:center;padding:0 12px;font-size:15px}
+.ib:hover{border-color:var(--a)}
+.ib[aria-pressed=true]{background:var(--a);color:#062026;border-color:var(--a)}
+.ib svg{width:20px;height:20px}
+.cnt{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+.prog{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--d),var(--a),var(--b));z-index:6;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.s{position:fixed;top:64px;bottom:84px;left:0;right:0;padding:12px max(6vw,16px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),visibility .6s;z-index:2}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s.out{transform:translateY(-26px)}
+.s>*{max-width:1240px;width:100%;margin-inline:auto}
+.s.on .r{animation:rise .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*110ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.k{font-size:15px;font-weight:600;color:var(--a)}
+.lead{font-size:clamp(18px,1.7vw,24px);color:var(--soft)}
+.hl{color:var(--b)}
+.grid{display:grid;gap:clamp(12px,1.6vw,22px);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:12px;transition:transform .35s,border-color .35s,background .35s;text-align:left}
+.card:hover{transform:translateY(-4px);border-color:rgba(79,193,198,.6)}
+.card p{color:var(--soft)}
+.ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(79,193,198,.14);color:var(--a)}
+.ic svg{width:28px;height:28px}
+.meta{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--line);padding-top:20px}
+.meta span{display:block;font-size:14px;color:var(--a);font-weight:600}
+.meta b{font-weight:600}
+.hint{color:var(--soft);font-size:15px}
+.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.plan button{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:clamp(17px,1.6vw,22px);font-weight:600;transition:border-color .3s,transform .3s}
+.plan button:hover{border-color:var(--a);transform:translateX(6px)}
+.plan i{font-style:normal;font-family:'Red Hat Display';font-weight:800;color:var(--b);font-size:1.3em;width:1.4em}
+.seg{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);gap:4px;width:auto;margin-inline:0}
+.seg button{border:0;background:none;padding:10px 22px;border-radius:999px;font-weight:600;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--a);color:#062026}
+.ex{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.ex div{padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;animation:pop .45s both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--soft)}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px}
+.chip b{color:var(--b)}
+.who .yr{color:var(--b);font-weight:600;font-size:14px}
+.who .more{border-top:1px solid var(--line);padding-top:12px;color:var(--ink);display:none}
+.who.open .more{display:block;animation:pop .4s both}
+.who .tap{color:var(--a);font-size:14px;font-weight:600}
+.who.open .tap{display:none}
+.ba{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;align-items:center;padding:10px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.row b{font-weight:600}
+.row .v{position:relative;min-height:1.5em}
+.row .v span{position:absolute;inset:0;transition:opacity .45s,transform .45s}
+.row .v .n{opacity:0;transform:translateY(10px);color:var(--a)}
+.now .row .v .o{opacity:0;transform:translateY(-10px)}
+.now .row .v .n{opacity:1;transform:none}
+.meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meter .bar{flex:1 1 220px;height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:90%;background:var(--c);border-radius:7px;transition:width .9s cubic-bezier(.2,.8,.2,1),background .9s}
+.now .meter .bar i{width:22%;background:var(--a)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.tile{position:relative;min-height:200px;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:20px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:background .4s,border-color .4s}
+.tile .was{color:var(--soft)}
+.tile .nw{display:none;font-weight:600;font-size:18px}
+.tile.open{background:rgba(79,193,198,.16);border-color:var(--a)}
+.tile.open .was{text-decoration:line-through;opacity:.7}
+.tile.open .nw{display:block;animation:pop .4s both}
+.tile .tap{margin-top:auto;color:var(--a);font-size:14px;font-weight:600}
+.tile.open .tap{display:none}
+.big{font-family:'Red Hat Display';font-weight:800;font-size:clamp(34px,5.6vw,80px);line-height:1.05;letter-spacing:-.02em}
+.race{display:grid;gap:14px}
+.race p{font-weight:600}
+.lane{height:22px;border-radius:11px;background:rgba(255,255,255,.08);overflow:hidden}
+.lane i{display:block;height:100%;width:0;border-radius:11px}
+.lane.f i{background:linear-gradient(90deg,var(--d),var(--a))}
+.lane.sl i{background:linear-gradient(90deg,var(--c),var(--b))}
+.gap{color:var(--b);font-weight:600}
+.uz{display:grid;gap:clamp(20px,4vw,64px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}
+.n2030{font-family:'Red Hat Display';font-weight:800;font-size:clamp(80px,14vw,200px);line-height:.9;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.tl{display:grid;gap:8px}
+.tl button{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;align-items:start;text-align:left;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:border-color .3s,background .3s}
+.tl button b{font-family:'Red Hat Display';font-size:22px;color:var(--b)}
+.tl button small{display:none;color:var(--soft);font-size:15px;margin-top:4px}
+.tl button.on{border-color:var(--a);background:rgba(79,193,198,.14)}
+.tl button.on small{display:block;animation:pop .4s both}
+.pm{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.probs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.probs button{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left;font-weight:600;display:flex;gap:10px;align-items:center;min-height:56px;transition:border-color .3s,background .3s}
+.probs button svg{width:22px;height:22px;color:var(--c);flex:none}
+.probs button[aria-pressed=true]{border-color:var(--c);background:rgba(232,69,44,.16)}
+.sol{border-radius:20px;padding:clamp(20px,2.4vw,32px);background:linear-gradient(135deg,rgba(59,79,216,.35),rgba(79,193,198,.22));border:1px solid rgba(79,193,198,.5);display:grid;gap:10px;min-height:220px}
+.sol .p{color:var(--c);font-weight:600}
+.sol h3{font-size:clamp(22px,2.2vw,30px)}
+.sol .bodyx{animation:pop .45s both}
+.cl{display:grid;gap:12px}
+.cl div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:14px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.cl b{font-family:'Red Hat Display';font-size:36px;color:var(--b)}
+.cl p{font-size:clamp(18px,1.9vw,26px);font-weight:600}
+.refs{display:grid;gap:10px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));color:var(--soft);font-size:16px}
+.refs p{border-top:1px solid var(--line);padding-top:10px}
+.refs b{color:var(--ink)}
+.nx{display:flex;align-items:center;gap:12px;width:auto;margin-inline:auto 0;align-self:flex-end;padding:12px 18px;border-radius:14px;border:1px dashed rgba(247,228,99,.5);background:rgba(247,228,99,.06);text-align:left;font-size:16px;max-width:min(560px,100%)}
+.nx:hover{border-style:solid;background:rgba(247,228,99,.12)}
+.nx b{color:var(--b);font-weight:600}
+.lk{display:inline-block;margin-top:auto;font-size:14px;font-weight:600;color:var(--b);border:1px solid rgba(247,228,99,.4);border-radius:999px;padding:4px 12px;width:fit-content}
+.thx{font-size:clamp(46px,9vw,140px)}
+.ctrl{position:fixed;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;z-index:5}
+.dots{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
+.dots button{width:10px;height:10px;padding:0;border-radius:5px;border:0;background:rgba(255,255,255,.25);transition:width .35s,background .35s;position:relative}
+.dots button::after{content:'';position:absolute;inset:-17px -2px}
+.dots button[aria-current=true]{width:30px;background:var(--a)}
+#notes{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(880px,calc(100% - 32px));max-height:34vh;overflow:auto;padding:16px 20px;border-radius:16px;background:rgba(6,12,32,.95);border:1px solid var(--line);z-index:6;display:none;font-size:16px}
+#notes.on{display:block}
+#notes span{display:block;font-size:13px;color:var(--a);font-weight:600;margin-bottom:6px}
+@media(max-width:600px){.top .t{display:none}.dots{display:none}.row{grid-template-columns:minmax(0,1fr)}.row .v{min-height:3em}}
+.pmp{display:none}.prt{display:none}
+@page{size:1280px 720px;margin:0}
+@media print{
+html,body{height:auto;overflow:visible;background:#0b1433;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#bg,.top,.ctrl,#notes,.prog,.nx,.hint,.seg,#rr,#allt,.tap,.lk{display:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.s{position:relative;inset:auto;height:720px;width:1280px;opacity:1;visibility:visible;transform:none;overflow:hidden;break-after:page;padding:40px 72px;background:radial-gradient(circle at 85% 10%,rgba(79,193,198,.22),rgba(11,20,51,0) 60%),#0b1433}
+.s.out{transform:none}
+.who .more,.tile .nw,.tl button small{display:block}
+.tile .was{text-decoration:line-through;opacity:.7}
+.row .v span{position:static;opacity:1!important;transform:none!important}
+.row .v .o{color:var(--soft);text-decoration:line-through;font-size:.9em}
+.row .v .n{display:block}
+.row .v{min-height:0}
+.ba{gap:6px}.row{padding:8px 18px}
+.meter .bar i{width:22%;background:var(--a)}
+.lane.f i{width:100%}.lane.sl i{width:45%}
+.pm{display:none}.pmp{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.pmp div{padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.pmp b{color:var(--c);display:block}.pmp span{color:var(--a)}
+.n2030{background:none;color:var(--a)}
+#mt,.scr{display:none}.prt{display:inline}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="prog" id="prog"></div>
+<header class="top">
+<p class="t">Institutsional iqtisodiyot · Mustaqil ish</p>
+<span class="cnt" id="cnt">1 / 13</span>
+<button class="ib" id="nb" aria-pressed="false" title="Gapirish matni (N)">Matn</button>
+<button class="ib" id="fb" title="To‘liq ekran (F)" aria-label="To‘liq ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</header>
+
+<main id="deck">
+
+<section class="s" data-note="Assalomu alaykum. Men Shahzod Raxmatullayev, MEN-S-24-1 guruh talabasiman. Har kuni telefonda taksi chaqiramiz, onlayn xarid qilamiz, davlat xizmatini uydan olamiz. Lekin buning ortida muhim jarayon bor: iqtisodiyotdagi qoidalar o‘zgaryapti. Mavzuim aynan shu haqida: raqamli iqtisodiyot sharoitida institutsional o‘zgarishlar.">
+<p class="k r">Institutsional iqtisodiyot · Mustaqil ish</p>
+<h1 class="r" style="--i:1">Raqamli iqtisodiyot sharoitida <span class="hl">institutsional o‘zgarishlar</span></h1>
+<p class="lead r" style="--i:2">Texnologiya o‘zgarsa — o‘yin qoidalari ham o‘zgaradi</p>
+<div class="meta r" style="--i:3">
+<p><span>OTM</span><b>Afrasiab University</b></p>
+<p><span>Bajardi</span><b>Shahzod Raxmatullayev, MEN-S-24-1</b></p>
+<p><span>Qabul qildi</span><b>Sharopov Nurmuhammad</b></p>
+</div>
+<p class="hint r" style="--i:4">Fonni sichqoncha bilan qo‘zg‘ating · → tugmasi bilan davom eting</p>
+<button class="nx r" data-nx style="--i:9"><span>Qoidalar qanday o‘zgaryapti? Reja</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Fikrimni olti qadamda tushuntiraman. Avval ikki tushunchani — raqamli iqtisodiyot va institutni — aniqlab olaman. Keyin ularni bog‘lab, raqamli davrda qaysi qoidalar o‘zgarganini ko‘rsataman. So‘ng O‘zbekiston misoli, muammolar va takliflarga o‘tib, xulosa qilaman. Demak, birinchi savol: raqamli iqtisodiyotning o‘zi nima?">
+<p class="k r">Reja</p>
+<h2 class="r" style="--i:1">Bugun nima haqida gaplashamiz</h2>
+<div class="plan r" style="--i:2">
+<button data-go="2"><i>1</i>Raqamli iqtisodiyot nima?</button>
+<button data-go="3"><i>2</i>Institutlar — “o‘yin qoidalari”</button>
+<button data-go="5"><i>3</i>Raqamli davrda nima o‘zgardi?</button>
+<button data-go="8"><i>4</i>O‘zbekiston tajribasi</button>
+<button data-go="9"><i>5</i>Muammolar va takliflar</button>
+<button data-go="10"><i>6</i>Xulosa</button>
+</div>
+<p class="hint r" style="--i:3">Bandni bossangiz, o‘sha qismga o‘tadi</p>
+<button class="nx r" data-nx style="--i:9"><span>Boshlaymiz: raqamli iqtisodiyot nima?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Raqamli iqtisodiyot — bu savdo va xizmatlar internet va platformalar orqali yuradigan iqtisodiyot. Uning to‘rt belgisi bor: ma’lumot asosiy resursga aylangan; platformalar sotuvchi va xaridorni bog‘laydi; foydalanuvchi ko‘paygan sari xizmat qadri oshadi; chegaralar ahamiyatini yo‘qotadi. Ko‘rib turganingizdek, bu shunchaki yangi texnika emas: odamlar bir-biri bilan yangicha munosabatga kirishyapti. Har qanday munosabatning esa o‘z qoidasi bo‘ladi. Shu yerda ikkinchi tushunchaga — institutga o‘tamiz.">
+<p class="k r">Tushuncha</p>
+<h2 class="r" style="--i:1">Raqamli iqtisodiyot nima?</h2>
+<p class="lead r" style="--i:2">Ma’lumot asosiy resursga aylangan, savdo va xizmatlar internet va platformalar orqali yuradigan iqtisodiyot.</p>
+<div class="grid">
+<div class="card r" style="--i:3"><div class="ic" data-ic="db"></div><h3>Ma’lumot</h3><p>Yangi “neft”: foydalanuvchi ma’lumotlari qiymat yaratadi</p></div>
+<div class="card r" style="--i:4"><div class="ic" data-ic="link"></div><h3>Platforma</h3><p>Marketpleys, taksi, to‘lov ilovalari sotuvchi va xaridorni bog‘laydi</p></div>
+<div class="card r" style="--i:5"><div class="ic" data-ic="users"></div><h3>Tarmoq effekti</h3><p>Foydalanuvchi ko‘paygan sari xizmat qadri oshadi</p></div>
+<div class="card r" style="--i:6"><div class="ic" data-ic="globe"></div><h3>Chegarasiz</h3><p>Xizmat dunyoning istalgan nuqtasiga bir zumda yetadi</p></div>
+</div>
+<button class="nx r" data-nx style="--i:9"><span>Har qanday munosabatning qoidasi bor → institut nima?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Institut — bu jamiyatdagi “o‘yin qoidalari”. Futbolni tasavvur qiling: maydon — iqtisodiyot, o‘yinchilar — odamlar va firmalar, qoidalar esa institutlar. Qoidalar ikki xil bo‘ladi: rasmiy — qonunlar va shartnomalar; norasmiy — odat va ishonch. (Tugmalarni bosib misollarni ko‘rsating.) Endi savol tug‘iladi: bu qoidalar iqtisodiyot uchun nega muhim? Bunga uch iqtisodchi javob bergan.">
+<p class="k r">Institutlar</p>
+<h2 class="r" style="--i:1">Institut — jamiyatdagi <span class="hl">“o‘yin qoidalari”</span></h2>
+<p class="lead r" style="--i:2">Odamlar o‘rtasidagi munosabatni tartibga soladi va noaniqlikni kamaytiradi.</p>
+<div class="r" style="--i:3"><div class="seg" role="group" aria-label="Institut turi"><button id="rf1" aria-pressed="true" data-k="r">Rasmiy</button><button id="rf2" aria-pressed="false" data-k="n">Norasmiy</button></div></div>
+<div class="ex r" id="ex" style="--i:4"></div>
+<div class="foot r" style="--i:5"><span class="chip">Maydon = <b>iqtisodiyot</b></span><span class="chip">O‘yinchilar = <b>odamlar va firmalar</b></span><span class="chip">Qoidalar = <b>institutlar</b></span></div>
+<button class="nx r" data-nx style="--i:9"><span>Bu qoidalar nega muhim? Uch iqtisodchi javob beradi</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Ronald Kouz bitim tuzishning ham narxi borligini ko‘rsatgan: sherik izlash, savdolashish, nazorat qilish — bularning hammasi transaksion xarajat. Oliver Uilyamson firma ishni o‘zi qilish yoki tashqaridan sotib olishdan qaysi biri arzon bo‘lsa, shuni tanlashini aytgan. Duglas Nort esa rivojlanish sifatli qoidalarga bog‘liq degan xulosaga kelgan. Bu uch g‘oya mavzuim uchun kalit, chunki raqamli texnologiyalar aynan shu uchtasiga ta’sir qiladi. Kouzdan boshlaymiz: agar bitim tuzish pul tursa, internet bu xarajatni qanday o‘zgartirdi?">
+<p class="k r">Nazariya</p>
+<h2 class="r" style="--i:1">Uch olim — uch sodda g‘oya</h2>
+<div class="grid">
+<button class="card who r" style="--i:2"><span class="yr">Ronald Kouz · 1937</span><h3>Kelishuvning ham narxi bor</h3><p>Bozorda bitim tuzish xarajati bor — u <b>transaksion xarajat</b> deyiladi.</p><span class="tap">Sodda qilib →</span><span class="more">Sherik izlash, savdolashish, nazorat — hammasi vaqt va pul.</span><span class="lk">Amalda → 6-slayd</span></button>
+<button class="card who r" style="--i:3"><span class="yr">Oliver Uilyamson · 1985</span><h3>Arzon yo‘lni tanlaymiz</h3><p>Kompaniyalar bozor yoki firma ichidan <b>eng kam xarajatli</b> yo‘lni tanlaydi.</p><span class="tap">Sodda qilib →</span><span class="more">O‘zim qilamanmi yoki boshqadan sotib olamanmi?</span><span class="lk">Amalda → 7-slayd</span></button>
+<button class="card who r" style="--i:4"><span class="yr">Duglas Nort · 1990</span><h3>Qoidalar o‘sishni belgilaydi</h3><p>Rivojlanish texnologiyaga emas, <b>sifatli institutlarga</b> bog‘liq.</p><span class="tap">Sodda qilib →</span><span class="more">Yaxshi qoidalar bo‘lsa, texnologiya foyda beradi.</span><span class="lk">Amalda → 8-slayd</span></button>
+</div>
+<button class="nx r" data-nx style="--i:9"><span>Bitim pul tursa, internet bu xarajatni qanday o‘zgartirdi?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Kouz g‘oyasini amalda ko‘ramiz. Avval narxni bilish uchun bozorma-bozor yurardik — hozir telefonda bir necha soniyada solishtiramiz. Avval tanish-bilishga ishonardik — hozir reyting va sharhlarga. Avval navbatda turardik — hozir elektron hukumat bor. (“Hozir” tugmasini bosing.) Demak, raqamli texnologiyalar bitim tuzish xarajatini keskin kamaytirdi. Bitim tuzish usuli o‘zgargach, uni tartibga soladigan qoidalar ham eskicha qololmaydi. Qaysi qoidalar o‘zgardi?">
+<p class="k r">Kouz g‘oyasi amalda · transaksion xarajatlar</p>
+<h2 class="r" style="--i:1">Bitim tuzish arzonlashdi</h2>
+<div class="r" style="--i:2"><div class="seg" role="group" aria-label="Davr"><button id="bt1" aria-pressed="true">Avval</button><button id="bt2" aria-pressed="false">Hozir</button></div></div>
+<div id="baw" class="ba">
+<div class="row r" style="--i:3"><b>Ma’lumot izlash</b><p class="v"><span class="o">Bozorma-bozor yurish</span><span class="n">Qidiruv va narx solishtirish — bir necha soniya</span></p></div>
+<div class="row r" style="--i:4"><b>Shartnoma</b><p class="v"><span class="o">Qog‘oz, uchrashuv, muhr</span><span class="n">Onlayn oferta, elektron raqamli imzo</span></p></div>
+<div class="row r" style="--i:5"><b>Ishonch</b><p class="v"><span class="o">Tanish-bilish, obro‘</span><span class="n">Reyting va sharhlar</span></p></div>
+<div class="row r" style="--i:6"><b>Nazorat</b><p class="v"><span class="o">Sud, vositachilar</span><span class="n">Platforma kafolati, “aqlli shartnoma”</span></p></div>
+<div class="row r" style="--i:7"><b>Davlat xizmati</b><p class="v"><span class="o">Navbat, ma’lumotnomalar</span><span class="n">Elektron hukumat, “yagona darcha”</span></p></div>
+<div class="meter r" style="--i:8"><b>Vaqt va pul sarfi</b><div class="bar"><i></i></div><span id="mt">ko‘p</span></div>
+</div>
+<button class="nx r" data-nx style="--i:9"><span>Bitim usuli o‘zgardi → qaysi qoidalar o‘zgardi?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Beshta asosiy qoida yangilandi. Mulk: endi ma’lumot va kriptoaktiv ham mulk. Shartnoma: qog‘oz o‘rniga elektron imzo. Ishonch: tanishuv o‘rniga reyting. Davlat: navbat o‘rniga onlayn xizmat. Mehnat: frilans va kuryerlik — bu Uilyamson g‘oyasi: firmalar ishni o‘zi qilish o‘rniga tashqaridan arzonroq sotib olmoqda. (Kartalarni bosib oching.) Lekin muhim savol bor: barcha qoidalar bir xil tezlikda o‘zgaryaptimi?">
+<p class="k r">Natija: qoidalar yangilandi · Uilyamson g‘oyasi “Mehnat”da</p>
+<h2 class="r" style="--i:1">Beshta qoida yangilandi</h2>
+<div class="tiles">
+<button class="tile r" style="--i:2"><div class="ic" data-ic="key"></div><h3>Mulk</h3><p class="was">Faqat yer, uy, mashina</p><p class="nw">Ma’lumot, dastur, kriptoaktiv ham mulk</p><span class="tap">Bosing →</span></button>
+<button class="tile r" style="--i:3"><div class="ic" data-ic="pen"></div><h3>Shartnoma</h3><p class="was">Qog‘oz va muhr</p><p class="nw">Elektron imzo, “aqlli shartnoma”</p><span class="tap">Bosing →</span></button>
+<button class="tile r" style="--i:4"><div class="ic" data-ic="star"></div><h3>Ishonch</h3><p class="was">Shaxsiy tanishuv</p><p class="nw">Reyting, sharh, raqamli tarix</p><span class="tap">Bosing →</span></button>
+<button class="tile r" style="--i:5"><div class="ic" data-ic="gov"></div><h3>Davlat</h3><p class="was">Navbat va qog‘ozbozlik</p><p class="nw">Onlayn xizmat, kam korrupsiya</p><span class="tap">Bosing →</span></button>
+<button class="tile r" style="--i:6"><div class="ic" data-ic="bag"></div><h3>Mehnat</h3><p class="was">Doimiy ish joyi</p><p class="nw">Frilans, masofaviy ish, kuryerlik</p><span class="tap">Bosing →</span></button>
+</div>
+<div class="r" style="--i:7"><button class="ib" id="allt">Hammasini ochish</button></div>
+<button class="nx r" data-nx style="--i:9"><span>Barcha qoidalar bir xil tezlikda o‘zgaryaptimi?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Yo‘q. Va bu taqdimotimning asosiy fikri: texnologiya tez yuguradi, qoidalar esa sekin yetib keladi. Qonun bir kunda qabul qilinishi mumkin, lekin odamlarning odati va ishonchi yillar davomida o‘zgaradi. Nort buni “yo‘lga bog‘liqlik” deb atagan. Ikki chiziq orasidagi farq — institutsional uzilish, uni qisqartirish esa davlatning vazifasi. Xo‘sh, O‘zbekiston bu borada nima qilmoqda?">
+<p class="k r">Nort g‘oyasi amalda · asosiy fikr</p>
+<p class="big r" style="--i:1">Texnologiya tez yuguradi, <span class="hl">qoidalar esa sekin yetib keladi</span></p>
+<div class="race r" style="--i:2">
+<p>Texnologiya</p><div class="lane f"><i id="l1"></i></div>
+<p>Qonunlar, odatlar, ishonch</p><div class="lane sl"><i id="l2"></i></div>
+</div>
+<div class="foot r" style="--i:3"><span class="gap" id="gapt">Oradagi farq — “institutsional uzilish”</span><button class="ib" id="rr">Qayta ko‘rsatish</button></div>
+<button class="nx r" data-nx style="--i:9"><span>O‘zbekiston bu uzilishni qanday qisqartirmoqda?</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="O‘zbekiston yangi rasmiy qoidalar yaratmoqda. 2019-yilda IT Park ishga tushdi va shaxsga doir ma’lumotlar to‘g‘risidagi qonun qabul qilindi. 2020-yilda “Raqamli O‘zbekiston – 2030” strategiyasi qabul qilindi. 2022-yilda kriptoaktivlar tartibga solindi. Bugun my.gov.uz, elektron hisob-faktura va onlayn kassalar ishlayapti. (Yillarni bosib ko‘rsating.) Demak, rasmiy qoidalar tomonidan poydevor qo‘yildi. Ammo avvalgi slayddagi uzilish hali to‘liq yopilmagan — buni muammolarda ko‘ramiz.">
+<p class="k r">O‘zbekiston tajribasi</p>
+<h2 class="r" style="--i:1">Yangi qoidalar qanday yaratilmoqda</h2>
+<div class="uz">
+<div class="r" style="--i:2"><p class="n2030" id="cnt30">2030</p><p class="lead">“Raqamli O‘zbekiston – 2030” strategiyasi — yo‘l xaritasi</p></div>
+<div class="tl r" style="--i:3" id="tl">
+<button class="on"><b>2019</b><span>IT Park ishga tushdi<small>IT kompaniyalar uchun soliq imtiyozlari; “Shaxsga doir ma’lumotlar to‘g‘risida”gi qonun qabul qilindi</small></span></button>
+<button><b>2020</b><span>Strategiya qabul qilindi<small>“Raqamli O‘zbekiston – 2030”: infratuzilma, elektron hukumat, raqamli ta’lim, IT soha</small></span></button>
+<button><b>2022</b><span>Kriptoaktivlar tartibga solindi<small>Kriptoaktivlar bilan faoliyatni litsenziyalash joriy etildi</small></span></button>
+<button><b>Bugun</b><span>Raqamli xizmatlar ishlayapti<small>my.gov.uz, elektron hisob-faktura, onlayn kassa — shaffoflik oshmoqda</small></span></button>
+</div>
+</div>
+<button class="nx r" data-nx style="--i:9"><span>Poydevor bor, lekin uzilish hali yopilmagan → muammolar</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="E’tibor bering: muammolarning ko‘pi norasmiy qoidalar bilan bog‘liq. Masalan, raqamli savodxonlik: xizmat bor, lekin hamma undan foydalana olmaydi — yechimi ta’lim. Naqd pul odati — yechimi naqd pulsiz to‘lovni rag‘batlantirish. Qonunlar ortda qolmoqda — yechimi platformalar va frilanserlar uchun yangi normalar. (Shu uchtasini bosib ko‘rsating.) Ko‘rib turganingizdek, har bir taklif bitta maqsadga xizmat qiladi: texnologiya va qoidalar orasidagi uzilishni qisqartirish. Endi aytganlarimni jamlayman.">
+<p class="k r">Muammolar va takliflar</p>
+<h2 class="r" style="--i:1"><span class="scr">Muammoni bosing — yechimini ko‘ring</span><span class="prt">Muammolar va ularning yechimlari</span></h2>
+<div class="pm">
+<div class="probs r" style="--i:2" id="probs"></div>
+<div class="sol r" style="--i:3" aria-live="polite" id="sol"></div>
+</div>
+<div class="pmp" id="pmp"></div>
+<button class="nx r" data-nx style="--i:9"><span>Hammasini uch fikrga jamlaymiz</span><b>→</b></button>
+</section>
+
+<section class="s" data-note="Birinchidan, raqamli iqtisodiyot — nafaqat yangi texnika, balki yangi o‘yin qoidalari. Ikkinchidan, texnologiyalar bitim xarajatini kamaytirib, mulk, shartnoma, ishonch, davlat va mehnatni o‘zgartirdi. Uchinchidan, O‘zbekistonda rasmiy poydevor qo‘yildi, endi navbat odamlarning savodi va ishonchida. Qisqasi: texnologiyadan to‘liq foyda olish uchun unga mos qoidalar kerak.">
+<p class="k r">Xulosa</p>
+<h2 class="r" style="--i:1">Uch asosiy fikr</h2>
+<div class="cl">
+<div class="r" style="--i:2"><b>1</b><p>Raqamli iqtisodiyot — bu nafaqat yangi texnika, balki yangi “o‘yin qoidalari”. <span class="hint">(2–4-slaydlar)</span></p></div>
+<div class="r" style="--i:4"><b>2</b><p>Raqamli texnologiyalar bitim xarajatini kamaytirib, mulk, shartnoma, ishonch, davlat va mehnatni o‘zgartirdi. <span class="hint">(5–7-slaydlar)</span></p></div>
+<div class="r" style="--i:6"><b>3</b><p>O‘zbekistonda poydevor qo‘yildi; endi odamlarning savodi va ishonchini oshirish navbati. <span class="hint">(8–10-slaydlar)</span></p></div>
+</div>
+</section>
+
+<section class="s" data-note="Foydalanilgan manbalar ekranda ko‘rsatilgan, to‘liq ro‘yxat yozma ishda keltirilgan.">
+<p class="k r">Manbalar</p>
+<h2 class="r" style="--i:1">Foydalanilgan adabiyotlar</h2>
+<div class="refs r" style="--i:2">
+<p><b>PF-6079</b> — “Raqamli O‘zbekiston – 2030” strategiyasi to‘g‘risida Farmon, 2020</p>
+<p><b>North D.</b> Institutions, Institutional Change and Economic Performance, 1990</p>
+<p><b>PF-158</b> — “O‘zbekiston – 2030” strategiyasi to‘g‘risida Farmon, 2023</p>
+<p><b>Coase R.</b> The Nature of the Firm, 1937</p>
+<p><b>O‘RQ-547</b> — “Shaxsga doir ma’lumotlar to‘g‘risida”gi Qonun, 2019</p>
+<p><b>Williamson O.</b> The Economic Institutions of Capitalism, 1985</p>
+<p><b>Tapscott D.</b> The Digital Economy, 1995</p>
+<p><b>World Bank.</b> World Development Report 2016: Digital Dividends</p>
+<p><b>Acemoglu D., Robinson J.</b> Why Nations Fail, 2012</p>
+<p><b>lex.uz</b> · <b>gov.uz</b> · <b>digital.uz</b></p>
+</div>
+</section>
+
+<section class="s" data-note="E’tiboringiz uchun rahmat. Savollaringizga javob berishga tayyorman.">
+<p class="big thx r">E’tiboringiz uchun <span class="hl">rahmat!</span></p>
+<p class="lead r" style="--i:1">Savollaringiz bo‘lsa, marhamat</p>
+<p class="hint r" style="--i:2">Ekranning istalgan joyini bosing ✦</p>
+</section>
+
+</main>
+
+<div id="notes" aria-live="polite"><span>Gapirish matni</span><p id="nt"></p></div>
+
+<nav class="ctrl" aria-label="Slaydlar">
+<button class="ib" id="pv" aria-label="Oldingi slayd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div class="dots" id="dots"></div>
+<button class="ib" id="nx" aria-label="Keyingi slayd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=$$('.s'),N=S.length;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* icons */
+const P={db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M16 7l3 3M18.5 4.5l2 2"/>',
+pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+gov:'<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-7 10 7z"/>',
+bag:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+warn:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+$$('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
+
+/* background network */
+const cv=$('#bg'),cx=cv.getContext('2d');
+const hues=[[79,193,198],[59,79,216],[79,193,198],[247,228,99],[79,193,198],[59,79,216],[79,193,198],[232,69,44],[247,228,99],[232,69,44],[79,193,198],[59,79,216],[247,228,99]];
+let W,H,dpr,pts=[],col=[79,193,198],tgt=col.slice(),mx=-9e3,my=-9e3,bursts=[];
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ const n=Math.min(120,Math.round(W*H/13000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.8,p:Math.random()*6.3}));}
+function kick(){for(const p of pts){const dx=p.x-W/2,dy=p.y-H/2,d=Math.hypot(dx,dy)||1;p.vx+=dx/d*1.6;p.vy+=dy/d*1.6;}}
+function frame(t){
+ for(let i=0;i<3;i++)col[i]+=(tgt[i]-col[i])*.04;
+ const c=col.map(Math.round).join(',');
+ cx.fillStyle='#0b1433';cx.fillRect(0,0,W,H);
+ const g=cx.createRadialGradient(W*.8,H*.15,0,W*.8,H*.15,Math.max(W,H)*.7);g.addColorStop(0,`rgba(${c},.16)`);g.addColorStop(1,'rgba(11,20,51,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const L=Math.min(150,W*.16);
+ for(const p of pts){
+  const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+  if(d<170&&d>0){p.vx+=dx/d*.06;p.vy+=dy/d*.06;}
+  for(const b of bursts){const ex=p.x-b.x,ey=p.y-b.y,ed=Math.hypot(ex,ey)||1;if(Math.abs(ed-b.r)<40){p.vx+=ex/ed*.5;p.vy+=ey/ed*.5;}}
+  p.vx*=.985;p.vy*=.985;const sp=Math.hypot(p.vx,p.vy);if(sp<.15){p.vx+=(Math.random()-.5)*.05;p.vy+=(Math.random()-.5)*.05;}
+  p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+ }
+ cx.lineWidth=1;
+ for(let i=0;i<pts.length;i++){const a=pts[i];
+  for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+   if(d2<L*L){cx.strokeStyle=`rgba(${c},${(1-Math.sqrt(d2)/L)*.35})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+  const md=Math.hypot(a.x-mx,a.y-my);
+  if(md<200){cx.strokeStyle=`rgba(247,228,99,${(1-md/200)*.5})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke();}
+ }
+ for(const p of pts){const tw=.55+.45*Math.sin(t/700+p.p);cx.fillStyle=`rgba(${c},${.5+.5*tw})`;cx.beginPath();cx.arc(p.x,p.y,p.r*(1+.4*tw),0,6.29);cx.fill();}
+ bursts=bursts.filter(b=>{b.r+=9;const a=1-b.r/b.m;if(a<=0)return false;cx.strokeStyle=`rgba(${c},${a*.7})`;cx.lineWidth=2;cx.beginPath();cx.arc(b.x,b.y,b.r,0,6.29);cx.stroke();cx.lineWidth=1;return true;});
+ if(!rm)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',()=>{size();if(rm)frame(0);});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;});
+addEventListener('pointerleave',()=>{mx=my=-9e3;});
+requestAnimationFrame(frame);
+
+/* navigation */
+let cur=-1;
+const dots=$('#dots');dots.innerHTML=S.map((_,i)=>`<button aria-label="${i+1}-slayd"></button>`).join('');
+const D=[...dots.children];D.forEach((b,i)=>b.onclick=()=>go(i));
+const enter={};
+function go(i,init){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+ const prev=cur;cur=i;
+ S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('out',k<i);s.setAttribute('aria-hidden',k!==i);s.inert=k!==i;});
+ D.forEach((b,k)=>b.setAttribute('aria-current',k===i));
+ $('#cnt').textContent=`${i+1} / ${N}`;$('#prog').style.width=`${(i+1)/N*100}%`;
+ $('#nt').textContent=S[i].dataset.note||'';
+ tgt=hues[i%hues.length].slice();
+ if(!init&&!rm)kick();
+ try{history.replaceState(null,'','#slayd-'+(i+1));}catch(e){}
+ S[i].scrollTop=0;
+ enter[i]?.();
+}
+const nx=()=>go(cur+1),pv=()=>go(cur-1);
+$('#nx').onclick=nx;$('#pv').onclick=pv;
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$$('[data-nx]').forEach(b=>b.onclick=nx);
+const nb=$('#nb'),notes=$('#notes');
+const tn=()=>{const on=notes.classList.toggle('on');nb.setAttribute('aria-pressed',on);};
+nb.onclick=tn;
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+$('#fb').onclick=fs;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)&&!(k==='Enter'&&e.target.closest('button'))&&!(k===' '&&e.target.closest('button'))){e.preventDefault();nx();}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();pv();}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='n'||k==='N')tn();else if(k==='f'||k==='F')fs();});
+let sx=null,sy=0;
+addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
+addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+ if(e.pointerType!=='mouse'&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?nx():pv();return;}
+ if(Math.abs(dx)<6&&Math.abs(dy)<6&&!e.target.closest('button'))bursts.push({x:e.clientX,y:e.clientY,r:0,m:Math.max(W,H)*.45});});
+
+/* slide 4: rules toggle */
+const EX={r:['Qonunlar','Shartnomalar','Standartlar','Soliq tartibi'],n:['Urf-odatlar','Odatlar','Ishonch','Axloq me’yorlari']};
+const ex=$('#ex');
+function showEx(k){ex.innerHTML=EX[k].map((t,i)=>`<div style="--i:${i}">${t}</div>`).join('');$('#rf1').setAttribute('aria-pressed',k==='r');$('#rf2').setAttribute('aria-pressed',k==='n');}
+$('#rf1').onclick=()=>showEx('r');$('#rf2').onclick=()=>showEx('n');showEx('r');
+
+/* slide 5: reveal */
+$$('.who').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+
+/* slide 6: before/after */
+const baw=$('#baw');
+function ba(now){baw.classList.toggle('now',now);$('#bt1').setAttribute('aria-pressed',!now);$('#bt2').setAttribute('aria-pressed',now);$('#mt').textContent=now?'kam':'ko‘p';}
+$('#bt1').onclick=()=>ba(false);$('#bt2').onclick=()=>ba(true);
+enter[5]=()=>{ba(false);};
+
+/* slide 7: tiles */
+const tiles=$$('.tile');tiles.forEach(t=>t.onclick=()=>t.classList.toggle('open'));
+$('#allt').onclick=()=>{const all=tiles.every(t=>t.classList.contains('open'));tiles.forEach(t=>t.classList.toggle('open',!all));$('#allt').textContent=all?'Hammasini ochish':'Hammasini yopish';};
+
+/* slide 8: race */
+let rt;
+function race(){const a=$('#l1'),b=$('#l2');cancelAnimationFrame(rt);
+ if(rm){a.style.width='100%';b.style.width='45%';return;}
+ const t0=performance.now();
+ const st=t=>{const k=Math.min(1,(t-t0)/3200);a.style.width=Math.min(100,(1-(1-Math.min(1,k*2.2))**3)*100)+'%';b.style.width=(1-(1-k)**2)*45+'%';if(k<1)rt=requestAnimationFrame(st);};
+ rt=requestAnimationFrame(st);}
+$('#rr').onclick=race;enter[7]=race;
+
+/* slide 9: count + timeline */
+const tl=$$('#tl button');
+const pick=i=>tl.forEach((b,k)=>b.classList.toggle('on',k===i));
+tl.forEach((b,i)=>b.onclick=()=>{pick(i);});
+enter[8]=()=>{const el=$('#cnt30');pick(0);if(rm){el.textContent='2030';return;}const t0=performance.now();
+ const st=t=>{const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(2030*(1-(1-k)**3));if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);};
+
+/* slide 10: problems -> solutions */
+const PM=[['Raqamli tengsizlik','Shahar va qishloqda internet sifati turlicha','Internet hamma uchun','Qishloq hududlarida tez va arzon internet, mobil aloqa qamrovini kengaytirish'],
+['Raqamli savodxonlik','Ko‘pchilik, ayniqsa keksalar, onlayn xizmatdan qiynaladi','Raqamli savod','Maktabdan boshlab raqamli ko‘nikmalar va kiberxavfsizlik; katta yoshdagilar uchun o‘quv dasturlari'],
+['Qonunlar ortda qolmoqda','Platforma bandligi, sun’iy intellekt, ma’lumotga egalik','Yangi qonunlar','Platformalar, frilanserlar himoyasi va ma’lumotga egalik bo‘yicha normalar; yangi g‘oyalar uchun “regulyativ qum qutisi”'],
+['Kiberxavfsizlik','Ma’lumot sizishi va firibgarlik ishonchni pasaytiradi','Ishonchni oshirish','Shaxsga doir ma’lumotlar himoyasi ustidan nazoratni kuchaytirish, javobgarlikni aniq belgilash'],
+['Kadrlar tanqisligi','Malakali IT mutaxassislar yetishmaydi','Ta’lim','Ta’lim dasturlarida raqamli va IT ko‘nikmalarini kengaytirish'],
+['Naqd pul odati','Naqd hisob-kitob shaffoflikni kamaytiradi','Naqd pulsiz to‘lov','Keshbek va imtiyozlar orqali naqd pulsiz to‘lovni rag‘batlantirish']];
+const pb=$('#probs'),sol=$('#sol');
+pb.innerHTML=PM.map((m,i)=>`<button aria-pressed="false" data-i="${i}">${svg('warn')}${m[0]}</button>`).join('');
+const PB=[...pb.children];
+function ps(i){PB.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const m=PM[i];
+ sol.innerHTML=`<div class="bodyx"><p class="p">Muammo: ${m[1]}</p><p class="k" style="margin-top:14px">Taklif</p><h3>${m[2]}</h3><p class="lead" style="margin-top:8px">${m[3]}</p></div>`;}
+PB.forEach((b,i)=>b.onclick=()=>ps(i));ps(0);
+$('#pmp').innerHTML=PM.map(m=>`<div><b>${m[0]}</b><span>→ ${m[3]}</span></div>`).join('');
+
+/* start */
+const h=/^#slayd-(\d+)$/.exec(location.hash);
+go(h?(+h[1]-1):0,true);
+addEventListener('hashchange',()=>{const m=/^#slayd-(\d+)$/.exec(location.hash);if(m)go(+m[1]-1);});
+}
+</script>
+</body>
+</html>
